@@ -1,0 +1,10 @@
+org\example\audit\annotation\Auditable.class
+org\example\audit\client\AuditHttpClient.class
+org\example\audit\config\AuditProperties.class
+org\example\audit\aop\AuditAspect.class
+org\example\audit\support\AuditConstants.class
+org\example\audit\support\AuditSerializationSupport.class
+org\example\audit\config\AuditAutoConfiguration.class
+org\example\audit\client\AuditEventPublisher.class
+META-INF\spring-configuration-metadata.json
+org\example\audit\model\AuditEvent.class

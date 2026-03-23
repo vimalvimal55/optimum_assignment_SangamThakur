@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>MockAuditStore.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">sample-app</a> &gt; <a href="index.source.html" class="el_package">org.example.sample.controller</a> &gt; <span class="el_source">MockAuditStore.java</span></div><h1>MockAuditStore.java</h1><pre class="source lang-java linenums">package org.example.sample.controller;
+
+import java.util.ArrayDeque;
+import java.util.Deque;
+import java.util.List;
+import org.example.audit.model.AuditEvent;
+import org.example.sample.support.SampleConstants;
+import org.springframework.stereotype.Component;
+
+@Component
+<span class="fc" id="L11">public class MockAuditStore {</span>
+
+<span class="fc" id="L13">    private final Deque&lt;AuditEvent&gt; events = new ArrayDeque&lt;&gt;();</span>
+
+    public synchronized void add(AuditEvent event) {
+<span class="fc bfc" id="L16" title="All 2 branches covered.">        while (events.size() &gt;= SampleConstants.MOCK_AUDIT_MAX_EVENTS) {</span>
+<span class="fc" id="L17">            events.pollFirst();</span>
+        }
+<span class="fc" id="L19">        events.addLast(event);</span>
+<span class="fc" id="L20">    }</span>
+
+    public synchronized List&lt;AuditEvent&gt; readAll() {
+<span class="fc" id="L23">        return List.copyOf(events);</span>
+    }
+
+    public synchronized void clear() {
+<span class="fc" id="L27">        events.clear();</span>
+<span class="fc" id="L28">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

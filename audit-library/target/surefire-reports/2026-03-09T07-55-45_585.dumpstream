@@ -1,0 +1,5 @@
+# Created at 2026-03-09T07:55:45.822
+Boot Manifest-JAR contains absolute paths in classpath 'D:\Vimal\Vimal\interviewfeedback\MailRediff.3_Assessment_thakur\Assessment_thakur\audit-library\target\test-classes'
+Hint: <argLine>-Djdk.net.URLClassPath.disableClassPathURLCheck=true</argLine>
+'other' has different root
+

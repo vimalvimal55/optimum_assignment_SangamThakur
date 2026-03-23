@@ -1,0 +1,205 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+2 0 obj
+<< /Length 2134 >>
+stream
+BT
+/F1 10 Tf
+12 TL
+50 760 Td
+(Design Note \\(Submission Companion\\)) Tj
+T*
+() Tj
+T*
+(1. Architecture Decisions) Tj
+T*
+() Tj
+T*
+(AOP-based auditing) Tj
+T*
+(The core requirement is to make auditing feel transparent to app developers. A custom) Tj
+T*
+(`@Auditable` annotation plus an AOP `@Around` advice provides this experience with near-zero) Tj
+T*
+(developer effort.) Tj
+T*
+() Tj
+T*
+(Reusable library with auto-configuration) Tj
+T*
+(The library is packaged separately as `audit-library`. It auto-registers its beans through) Tj
+T*
+(Spring Boot auto-configuration imports, so applications only add the dependency and annotate) Tj
+T*
+(methods.) Tj
+T*
+() Tj
+T*
+(Transport choice: RestTemplate) Tj
+T*
+(`RestTemplate` was selected for simplicity and broad familiarity in enterprise codebases. The) Tj
+T*
+(implementation is intentionally minimal and easy to maintain for assessment scope.) Tj
+T*
+() Tj
+T*
+(Failure resilience) Tj
+T*
+(The audit client catches `RestClientException`, logs a warning, and returns. This guarantees) Tj
+T*
+(business flow is never blocked by audit system outages.) Tj
+T*
+() Tj
+T*
+(API error handling) Tj
+T*
+(The sample app uses centralized `@RestControllerAdvice` with `ProblemDetail` responses so error) Tj
+T*
+(payloads are consistent, machine-readable, and aligned with Spring Boot best practices.) Tj
+T*
+() Tj
+T*
+(2. Data Contract) Tj
+T*
+() Tj
+T*
+(`AuditEvent` includes:) Tj
+T*
+(* action) Tj
+T*
+(* class/method names) Tj
+T*
+(* start time) Tj
+T*
+(* execution duration) Tj
+T*
+(* status \\(`SUCCESS` / `FAILURE`\\)) Tj
+T*
+(* serialized parameters) Tj
+T*
+(* serialized return value) Tj
+T*
+(* error message) Tj
+T*
+() Tj
+T*
+(This payload gives operational traceability while remaining lightweight.) Tj
+T*
+() Tj
+T*
+(3. Developer Experience) Tj
+T*
+() Tj
+T*
+(Application developers only do this:) Tj
+T*
+() Tj
+T*
+(```java) Tj
+T*
+(@Auditable\\(action = "CREATE_PAYMENT"\\)) Tj
+T*
+(public PaymentResponse pay\\(PaymentRequest req\\) { ... }) Tj
+T*
+(```) Tj
+T*
+() Tj
+T*
+(No explicit client calls, no manual timers, and no repeated boilerplate.) Tj
+T*
+() Tj
+T*
+(4. Testing Strategy) Tj
+T*
+() Tj
+T*
+(audit-library) Tj
+T*
+ET
+endstream
+endobj
+3 0 obj
+<< /Type /Page /Parent 6 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R >> >> /Contents 2 0 R >>
+endobj
+4 0 obj
+<< /Length 1145 >>
+stream
+BT
+/F1 10 Tf
+12 TL
+50 760 Td
+(* Unit tests for serialization utility, aspect success/failure paths, HTTP client resilience,) Tj
+T*
+(and configuration.) Tj
+T*
+(* Annotation contract test.) Tj
+T*
+() Tj
+T*
+(sample-app) Tj
+T*
+(* Unit tests for business service and supporting classes.) Tj
+T*
+(* Integration test proving:) Tj
+T*
+(1. request hits app endpoint,) Tj
+T*
+(2. aspect creates audit event,) Tj
+T*
+(3. event is posted to mock audit endpoint,) Tj
+T*
+(4. both success and failure actions are captured.) Tj
+T*
+() Tj
+T*
+(Coverage) Tj
+T*
+(JaCoCo check is configured in both modules to enforce a strict high-coverage threshold.) Tj
+T*
+() Tj
+T*
+(5. Complexity and Code Quality) Tj
+T*
+() Tj
+T*
+(* Interception path is O\\(n\\) with respect to serialized input size.) Tj
+T*
+(* HTTP dispatch is O\\(1\\) per event excluding network latency.) Tj
+T*
+(* Clear naming, small focused classes, and constants prevent magic values.) Tj
+T*
+(* Java 17 records reduce boilerplate for DTOs while keeping code easy to understand.) Tj
+T*
+(* Centralized exception handling keeps controllers focused on business routing and improves) Tj
+T*
+(maintainability.) Tj
+T*
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 6 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R >> >> /Contents 4 0 R >>
+endobj
+6 0 obj
+<< /Type /Pages /Kids [ 3 0 R 5 0 R ] /Count 2 >>
+endobj
+7 0 obj
+<< /Type /Catalog /Pages 6 0 R >>
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000009 00000 n 
+0000000079 00000 n 
+0000002264 00000 n 
+0000002390 00000 n 
+0000003586 00000 n 
+0000003712 00000 n 
+0000003777 00000 n 
+trailer
+<< /Size 8 /Root 7 0 R >>
+startxref
+3826
+%%EOF

@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../../jacoco-resources/report.gif" type="image/gif"/><title>AuditAutoConfiguration.java</title><link rel="stylesheet" href="../../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../../index.html" class="el_report">sample-app</a> &gt; <a href="../index.html" class="el_bundle">audit-library</a> &gt; <a href="index.source.html" class="el_package">org.example.audit.config</a> &gt; <span class="el_source">AuditAutoConfiguration.java</span></div><h1>AuditAutoConfiguration.java</h1><pre class="source lang-java linenums">package org.example.audit.config;
+
+import com.fasterxml.jackson.databind.ObjectMapper;
+import java.time.Clock;
+import java.time.Duration;
+import org.example.audit.aop.AuditAspect;
+import org.example.audit.client.AuditEventPublisher;
+import org.example.audit.client.AuditHttpClient;
+import org.example.audit.support.AuditSerializationSupport;
+import org.springframework.boot.autoconfigure.AutoConfiguration;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
+import org.springframework.boot.context.properties.EnableConfigurationProperties;
+import org.springframework.boot.web.client.RestTemplateBuilder;
+import org.springframework.context.annotation.Bean;
+import org.springframework.web.client.RestTemplate;
+
+@AutoConfiguration
+@EnableConfigurationProperties(AuditProperties.class)
+<span class="fc" id="L19">public class AuditAutoConfiguration {</span>
+
+<span class="fc" id="L21">    private static final Duration AUDIT_CONNECT_TIMEOUT = Duration.ofSeconds(2);</span>
+<span class="fc" id="L22">    private static final Duration AUDIT_READ_TIMEOUT = Duration.ofSeconds(2);</span>
+
+    @Bean
+    @ConditionalOnMissingBean
+    public Clock auditClock() {
+<span class="fc" id="L27">        return Clock.systemUTC();</span>
+    }
+
+    @Bean
+    @ConditionalOnMissingBean
+    public RestTemplate auditRestTemplate(RestTemplateBuilder builder) {
+<span class="fc" id="L33">        return builder</span>
+<span class="fc" id="L34">                .setConnectTimeout(AUDIT_CONNECT_TIMEOUT)</span>
+<span class="fc" id="L35">                .setReadTimeout(AUDIT_READ_TIMEOUT)</span>
+<span class="fc" id="L36">                .build();</span>
+    }
+
+    @Bean
+    @ConditionalOnMissingBean
+    public AuditSerializationSupport auditSerializationSupport(ObjectMapper objectMapper) {
+<span class="fc" id="L42">        return new AuditSerializationSupport(objectMapper);</span>
+    }
+
+    @Bean
+    @ConditionalOnMissingBean(AuditEventPublisher.class)
+    public AuditEventPublisher auditEventPublisher(RestTemplate auditRestTemplate, AuditProperties properties) {
+<span class="fc" id="L48">        String auditUrl = properties.getBaseUrl() + properties.getEndpoint();</span>
+<span class="fc" id="L49">        return new AuditHttpClient(auditRestTemplate, auditUrl);</span>
+    }
+
+    @Bean
+    @ConditionalOnMissingBean
+    public AuditAspect auditAspect(
+            AuditEventPublisher auditEventPublisher,
+            AuditSerializationSupport serializationSupport,
+            Clock auditClock
+    ) {
+<span class="fc" id="L59">        return new AuditAspect(auditEventPublisher, serializationSupport, auditClock);</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

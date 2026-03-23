@@ -1,0 +1,8 @@
+GROUP,PACKAGE,CLASS,INSTRUCTION_MISSED,INSTRUCTION_COVERED,BRANCH_MISSED,BRANCH_COVERED,LINE_MISSED,LINE_COVERED,COMPLEXITY_MISSED,COMPLEXITY_COVERED,METHOD_MISSED,METHOD_COVERED
+sample-app,org.example.sample.api,PaymentRequest,0,9,0,0,0,1,0,1,0,1
+sample-app,org.example.sample.api,PaymentResponse,0,9,0,0,0,1,0,1,0,1
+sample-app,org.example.sample.controller,MockAuditStore,0,31,0,2,0,9,0,5,0,4
+sample-app,org.example.sample.controller,PaymentController,6,17,0,0,1,5,1,3,1,3
+sample-app,org.example.sample.controller,MockAuditController,0,24,0,0,0,8,0,4,0,4
+sample-app,org.example.sample,SampleApplication,8,0,0,0,3,0,2,0,2,0
+sample-app,org.example.sample.service,PaymentService,0,28,0,2,0,6,0,4,0,3

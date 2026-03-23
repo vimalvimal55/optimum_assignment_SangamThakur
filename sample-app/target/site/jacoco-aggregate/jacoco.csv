@@ -1,0 +1,7 @@
+GROUP,PACKAGE,CLASS,INSTRUCTION_MISSED,INSTRUCTION_COVERED,BRANCH_MISSED,BRANCH_COVERED,LINE_MISSED,LINE_COVERED,COMPLEXITY_MISSED,COMPLEXITY_COVERED,METHOD_MISSED,METHOD_COVERED
+sample-app/audit-library,org.example.audit.client,AuditHttpClient,0,35,0,0,0,10,0,3,0,3
+sample-app/audit-library,org.example.audit.aop,AuditAspect,0,108,0,2,0,24,0,4,0,3
+sample-app/audit-library,org.example.audit.config,AuditProperties,0,23,0,0,0,9,0,5,0,5
+sample-app/audit-library,org.example.audit.config,AuditAutoConfiguration,0,43,0,0,0,12,0,7,0,7
+sample-app/audit-library,org.example.audit.support,AuditSerializationSupport,0,28,0,4,0,9,0,5,0,3
+sample-app/audit-library,org.example.audit.model,AuditEvent,0,30,0,0,0,1,0,1,0,1

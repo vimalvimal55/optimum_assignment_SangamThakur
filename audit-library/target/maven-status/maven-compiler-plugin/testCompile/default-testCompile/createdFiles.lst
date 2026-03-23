@@ -1,0 +1,14 @@
+org\example\audit\config\AuditConfigurationTest.class
+org\example\audit\aop\AuditAspectTest$AnnotationHolder.class
+org\example\audit\integration\AuditLibraryIntegrationTest$TestApplication.class
+org\example\audit\integration\AuditLibraryIntegrationTest.class
+org\example\audit\aop\AuditAspectTest$MutableClock.class
+org\example\audit\integration\AuditLibraryIntegrationTest$CapturingAuditPublisher.class
+org\example\audit\integration\AuditLibraryIntegrationTest$DemoService.class
+org\example\audit\support\AuditSerializationSupportTest.class
+org\example\audit\support\AuditSerializationSupportTest$1$1.class
+org\example\audit\aop\AuditAspectTest.class
+org\example\audit\client\AuditHttpClientTest.class
+org\example\audit\support\AuditSerializationSupportTest$1.class
+org\example\audit\support\AuditSerializationSupportTest$BadPayload.class
+org\example\audit\aop\AuditAspectTest$1.class
